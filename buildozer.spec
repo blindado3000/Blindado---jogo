@@ -5,7 +5,7 @@ package.domain = org.joao
 source.dir = .
 source.include_exts = py,png,jpg,kv
 version = 1.0
-requirements = python3,kivy
+requirements = python3==3.11.9,kivy==2.3.1,charset-normalizer==3.3.2,requests,certifi,chardet,idna,urllib3,filetype,six
 orientation = portrait
 fullscreen = 0
 android.api = 34
