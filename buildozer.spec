@@ -5,14 +5,15 @@ package.domain = org.joao
 source.dir = .
 source.include_exts = py,png,jpg,kv
 version = 1.0
-requirements = python3==3.11.9,kivy==2.3.1,charset-normalizer==3.3.2,requests,certifi,chardet,idna,urllib3,filetype,six
+requirements = python3==3.11.5,kivy==2.3.0,charset-normalizer==3.3.2,requests,certifi,chardet,idna,urllib3,filetype,six
 orientation = portrait
 fullscreen = 0
-android.api = 34
-android.minapi = 24
+android.api = 33
+android.minapi = 21
 android.ndk = 25b
-android.build_tools_version = 34.0.0
+android.build_tools_version = 33.0.2
 android.archs = arm64-v8a
+p4a.branch = v2024.01.21
 
 [buildozer]
 log_level = 2
