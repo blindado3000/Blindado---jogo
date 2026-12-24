@@ -3,11 +3,16 @@ title = Blindado
 package.name = blindado
 package.domain = org.joao
 source.dir = .
-source.include_exts = py,png,jpg,kv,atlas
+source.include_exts = py,png,jpg,kv
 version = 1.0
 requirements = python3,kivy
 orientation = portrait
 fullscreen = 0
+android.api = 34
+android.minapi = 24
+android.ndk = 25b
+android.build_tools_version = 34.0.0
+android.archs = arm64-v8a
 
 [buildozer]
 log_level = 2
