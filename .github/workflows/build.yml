@@ -1,19 +1,26 @@
-name: Build APK
+name: Criar APK
 on: [push, workflow_dispatch]
 jobs:
-  build:
+  construir:
     runs-on: ubuntu-22.04
     steps:
       - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
       - name: Instalar ferramentas
         run: |
           sudo apt update
           sudo apt install -y git zip unzip openjdk-17-jdk autoconf libtool pkg-config zlib1g-dev libncurses5-dev libncursesw5-dev libtinfo5 cmake libffi-dev libssl-dev automake
           pip install --upgrade buildozer==1.5.0 cython==0.29.36
       - name: Fabricar APK
-        run: yes | buildozer android debug 2>&1 | tee build.log
+        run: |
+          set -o pipefail
+          yes | buildozer android debug 2>&1 | tee build.log
       - uses: actions/upload-artifact@v4
         if: always()
         with:
           name: Blindado-APK
-          path: build.log
+          path: |
+            bin/*.apk
+            build.log
