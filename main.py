@@ -56,7 +56,7 @@ class Jogo(BoxLayout):
                 casa = self.casas[linha * 10 + coluna]
                 if coluna == self.x and linha == self.y:
                     casa.background_color = AZUL
-                    casa.text = 'JP'
+                    casa.text = '[JP]>'
                 elif coluna == self.ex and linha == self.ey:
                     casa.background_color = VERMELHO
                     casa.text = 'X'
@@ -77,6 +77,11 @@ class Jogo(BoxLayout):
         self.desenhar()
 
     def disparar(self, b):
+        try:
+            from jnius import autoclass
+            autoclass('android.media.ToneGenerator')(3,100).startTone(93,200)
+        except:
+            pass
         if self.x == self.ex or self.y == self.ey:
             self.vida_inimigo -= 10
             if self.vida_inimigo <= 0:
