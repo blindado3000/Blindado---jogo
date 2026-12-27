@@ -17,6 +17,7 @@ class Jogo(BoxLayout):
         self.vida = 200
         self.vida_inimigo = 200
         self.pontos = 0
+        self.bala_x = -1; self.bala_y = -1
         self.titulo = Label(
             text='BLINDADO\nFeito por João Paulo\nVida: 200 | Inimigo: 200',
             size_hint=(1, 0.18), font_size=22)
@@ -60,10 +61,10 @@ class Jogo(BoxLayout):
                 elif coluna == self.ex and linha == self.ey:
                     casa.background_color = VERMELHO
                     casa.text = 'X'
-                else:
-                    casa.background_color = PRETO
-                    casa.text = ''
-
+                elif coluna == self.bala_x and linha == self.bala_y:
+                    casa.text = '>>>'; casa.color = AMARELO lse    casa.background_color = PRETO
+               else:
+                    casa.text = ''; casa.background_color = PRETO
     def mover(self, dx, dy):
         self.x = max(0, min(9, self.x + dx))
         self.y = max(0, min(9, self.y + dy))
