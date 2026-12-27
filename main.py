@@ -4,6 +4,7 @@ from kivy.uix.gridlayout import GridLayout
 from kivy.uix.label import Label
 from kivy.uix.button import Button
 import random
+from kivy.clock import Clock
 
 AZUL = (0, 0.4, 1, 1)
 VERMELHO = (1, 0, 0, 1)
@@ -83,8 +84,12 @@ class Jogo(BoxLayout):
             autoclass('android.media.ToneGenerator')(3,100).startTone(93,200)
         except:
             pass
-        if self.x == self.ex or self.y == self.ey:
-            self.vida_inimigo -= 10
+          self.bala_x = self.x + 1
+          self.bala_y = self.y
+          Clock.schedule_interval(self.mover_bala, 0.2)
+          self.desenhar()
+          if self.x == self.ex or self.y == self.ey:
+             self.vida_inimigo -= 10
             if self.vida_inimigo <= 0:
                 self.pontos += 1
                 self.vida_inimigo = 200
@@ -96,7 +101,13 @@ class Jogo(BoxLayout):
         else:
             self.mostrar_vida('\nFalhaste! Alinha-te com o vermelho')
         self.desenhar()
-
+def mover_bala(self, dt):
+        self.bala_x += 1
+        if self.bala_x > 9:
+            self.bala_x = -1
+            self.bala_y = -1
+            Clock.unschedule(self.mover_bala)
+        self.desenhar()
 class BlindadoApp(App):
     def build(self):
         return Jogo()
